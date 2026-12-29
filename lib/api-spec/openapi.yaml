@@ -1,0 +1,1149 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: GTM Funnel API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: leads
+    description: Lead management
+  - name: posts
+    description: LinkedIn content machine
+  - name: outreach
+    description: Personalized outreach
+  - name: campaigns
+    description: Email/ad campaigns
+  - name: affiliates
+    description: Affiliate program
+  - name: activities
+    description: Activity feed
+  - name: dashboard
+    description: Dashboard & analytics
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  # ── DASHBOARD ──────────────────────────────────────────────────────────────
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get overall funnel summary metrics
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/funnel-stages:
+    get:
+      operationId: getDashboardFunnelStages
+      tags: [dashboard]
+      summary: Stage-by-stage conversion data
+      responses:
+        "200":
+          description: Funnel stage breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FunnelStage"
+
+  # ── LEADS ──────────────────────────────────────────────────────────────────
+  /leads:
+    get:
+      operationId: listLeads
+      tags: [leads]
+      summary: List leads
+      parameters:
+        - name: stage
+          in: query
+          schema:
+            type: string
+            enum: [new, contacted, replied, qualified, converted, lost]
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: icpMin
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of leads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lead"
+    post:
+      operationId: createLead
+      tags: [leads]
+      summary: Create a lead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLeadBody"
+      responses:
+        "201":
+          description: Created lead
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+
+  /leads/icp-qualified:
+    get:
+      operationId: getIcpQualifiedLeads
+      tags: [leads]
+      summary: Get ICP-qualified leads (score >= 70)
+      responses:
+        "200":
+          description: ICP qualified leads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lead"
+
+  /leads/{id}:
+    get:
+      operationId: getLead
+      tags: [leads]
+      summary: Get a lead by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Lead
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+        "404":
+          description: Not found
+    put:
+      operationId: updateLead
+      tags: [leads]
+      summary: Update a lead
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateLeadBody"
+      responses:
+        "200":
+          description: Updated lead
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+    delete:
+      operationId: deleteLead
+      tags: [leads]
+      summary: Delete a lead
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── POSTS (Content Machine) ────────────────────────────────────────────────
+  /posts:
+    get:
+      operationId: listPosts
+      tags: [posts]
+      summary: List LinkedIn posts
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, scheduled, published]
+      responses:
+        "200":
+          description: List of posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Post"
+    post:
+      operationId: createPost
+      tags: [posts]
+      summary: Create a post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePostBody"
+      responses:
+        "201":
+          description: Created post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /posts/{id}:
+    put:
+      operationId: updatePost
+      tags: [posts]
+      summary: Update a post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePostBody"
+      responses:
+        "200":
+          description: Updated post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+    delete:
+      operationId: deletePost
+      tags: [posts]
+      summary: Delete a post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── OUTREACH ───────────────────────────────────────────────────────────────
+  /outreach:
+    get:
+      operationId: listOutreach
+      tags: [outreach]
+      summary: List outreach messages
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, sent, replied, positive, negative]
+        - name: leadId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of outreach messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Outreach"
+    post:
+      operationId: createOutreach
+      tags: [outreach]
+      summary: Create an outreach message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOutreachBody"
+      responses:
+        "201":
+          description: Created outreach
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Outreach"
+
+  /outreach/{id}:
+    put:
+      operationId: updateOutreach
+      tags: [outreach]
+      summary: Update outreach status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOutreachBody"
+      responses:
+        "200":
+          description: Updated outreach
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Outreach"
+
+  /outreach/generate-message:
+    post:
+      operationId: generateOutreachMessage
+      tags: [outreach]
+      summary: AI-generate a personalized outreach message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateMessageBody"
+      responses:
+        "200":
+          description: Generated message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeneratedMessage"
+
+  /outreach/stats:
+    get:
+      operationId: getOutreachStats
+      tags: [outreach]
+      summary: Outreach reply rate and positive reply stats
+      responses:
+        "200":
+          description: Outreach stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OutreachStats"
+
+  # ── CAMPAIGNS ──────────────────────────────────────────────────────────────
+  /campaigns:
+    get:
+      operationId: listCampaigns
+      tags: [campaigns]
+      summary: List campaigns
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [cold_email, newsletter, ads]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, paused, completed, draft]
+      responses:
+        "200":
+          description: List of campaigns
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Campaign"
+    post:
+      operationId: createCampaign
+      tags: [campaigns]
+      summary: Create a campaign
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCampaignBody"
+      responses:
+        "201":
+          description: Created campaign
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Campaign"
+
+  /campaigns/performance:
+    get:
+      operationId: getCampaignPerformance
+      tags: [campaigns]
+      summary: Aggregated campaign performance metrics
+      responses:
+        "200":
+          description: Campaign performance
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CampaignPerformance"
+
+  /campaigns/{id}:
+    put:
+      operationId: updateCampaign
+      tags: [campaigns]
+      summary: Update a campaign
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCampaignBody"
+      responses:
+        "200":
+          description: Updated campaign
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Campaign"
+    delete:
+      operationId: deleteCampaign
+      tags: [campaigns]
+      summary: Delete a campaign
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── AFFILIATES ─────────────────────────────────────────────────────────────
+  /affiliates:
+    get:
+      operationId: listAffiliates
+      tags: [affiliates]
+      summary: List affiliates
+      responses:
+        "200":
+          description: List of affiliates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Affiliate"
+    post:
+      operationId: createAffiliate
+      tags: [affiliates]
+      summary: Create an affiliate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAffiliateBody"
+      responses:
+        "201":
+          description: Created affiliate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Affiliate"
+
+  /affiliates/summary:
+    get:
+      operationId: getAffiliateSummary
+      tags: [affiliates]
+      summary: Affiliate revenue and partner summary
+      responses:
+        "200":
+          description: Affiliate summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AffiliateSummary"
+
+  /affiliates/{id}:
+    put:
+      operationId: updateAffiliate
+      tags: [affiliates]
+      summary: Update an affiliate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAffiliateBody"
+      responses:
+        "200":
+          description: Updated affiliate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Affiliate"
+
+  # ── ACTIVITIES ─────────────────────────────────────────────────────────────
+  /activities/recent:
+    get:
+      operationId: getRecentActivities
+      tags: [activities]
+      summary: Recent activity feed across the funnel
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Recent activities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Activity"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    # ── DASHBOARD ────────────────────────────────────────────────────────────
+    DashboardSummary:
+      type: object
+      properties:
+        totalLeads:
+          type: integer
+        icpQualified:
+          type: integer
+        outreachSent:
+          type: integer
+        replyRate:
+          type: number
+        positiveReplies:
+          type: integer
+        activeCampaigns:
+          type: integer
+        totalRevenue:
+          type: number
+        affiliateRevenue:
+          type: number
+        postsPublished:
+          type: integer
+        avgEngagement:
+          type: number
+      required: [totalLeads, icpQualified, outreachSent, replyRate, positiveReplies, activeCampaigns, totalRevenue, affiliateRevenue, postsPublished, avgEngagement]
+
+    FunnelStage:
+      type: object
+      properties:
+        stage:
+          type: string
+        label:
+          type: string
+        count:
+          type: integer
+        conversionRate:
+          type: number
+      required: [stage, label, count, conversionRate]
+
+    # ── LEADS ────────────────────────────────────────────────────────────────
+    Lead:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        linkedinUrl:
+          type: string
+          nullable: true
+        company:
+          type: string
+        title:
+          type: string
+        stage:
+          type: string
+          enum: [new, contacted, replied, qualified, converted, lost]
+        icpScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        source:
+          type: string
+          enum: [linkedin_profile_view, post_engagement, referral, cold_email, affiliate, ads, quiz]
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, email, company, title, stage, icpScore, source, createdAt, updatedAt]
+
+    CreateLeadBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        linkedinUrl:
+          type: string
+          nullable: true
+        company:
+          type: string
+        title:
+          type: string
+        stage:
+          type: string
+          enum: [new, contacted, replied, qualified, converted, lost]
+          default: new
+        icpScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+          default: 50
+        source:
+          type: string
+          enum: [linkedin_profile_view, post_engagement, referral, cold_email, affiliate, ads, quiz]
+        notes:
+          type: string
+          nullable: true
+      required: [name, email, company, title, source]
+
+    UpdateLeadBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        linkedinUrl:
+          type: string
+          nullable: true
+        company:
+          type: string
+        title:
+          type: string
+        stage:
+          type: string
+          enum: [new, contacted, replied, qualified, converted, lost]
+        icpScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        source:
+          type: string
+        notes:
+          type: string
+          nullable: true
+
+    # ── POSTS ────────────────────────────────────────────────────────────────
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+        content:
+          type: string
+        platform:
+          type: string
+          enum: [linkedin]
+        status:
+          type: string
+          enum: [draft, scheduled, published]
+        funnelStage:
+          type: string
+          enum: [awareness, consideration, decision]
+        scheduledAt:
+          type: string
+          format: date-time
+          nullable: true
+        publishedAt:
+          type: string
+          format: date-time
+          nullable: true
+        views:
+          type: integer
+          default: 0
+        likes:
+          type: integer
+          default: 0
+        comments:
+          type: integer
+          default: 0
+        shares:
+          type: integer
+          default: 0
+        engagementRate:
+          type: number
+          default: 0
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, content, platform, status, funnelStage, views, likes, comments, shares, engagementRate, createdAt]
+
+    CreatePostBody:
+      type: object
+      properties:
+        content:
+          type: string
+        platform:
+          type: string
+          enum: [linkedin]
+          default: linkedin
+        status:
+          type: string
+          enum: [draft, scheduled, published]
+          default: draft
+        funnelStage:
+          type: string
+          enum: [awareness, consideration, decision]
+        scheduledAt:
+          type: string
+          format: date-time
+          nullable: true
+      required: [content, funnelStage]
+
+    UpdatePostBody:
+      type: object
+      properties:
+        content:
+          type: string
+        status:
+          type: string
+          enum: [draft, scheduled, published]
+        funnelStage:
+          type: string
+          enum: [awareness, consideration, decision]
+        scheduledAt:
+          type: string
+          format: date-time
+          nullable: true
+        publishedAt:
+          type: string
+          format: date-time
+          nullable: true
+        views:
+          type: integer
+        likes:
+          type: integer
+        comments:
+          type: integer
+        shares:
+          type: integer
+
+    # ── OUTREACH ─────────────────────────────────────────────────────────────
+    Outreach:
+      type: object
+      properties:
+        id:
+          type: integer
+        leadId:
+          type: integer
+        leadName:
+          type: string
+        type:
+          type: string
+          enum: [linkedin, email]
+        messageContent:
+          type: string
+        aiGenerated:
+          type: boolean
+          default: false
+        status:
+          type: string
+          enum: [pending, sent, replied, positive, negative]
+        sentAt:
+          type: string
+          format: date-time
+          nullable: true
+        repliedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, leadId, leadName, type, messageContent, aiGenerated, status, createdAt]
+
+    CreateOutreachBody:
+      type: object
+      properties:
+        leadId:
+          type: integer
+        type:
+          type: string
+          enum: [linkedin, email]
+        messageContent:
+          type: string
+        aiGenerated:
+          type: boolean
+          default: false
+        status:
+          type: string
+          enum: [pending, sent, replied, positive, negative]
+          default: pending
+      required: [leadId, type, messageContent]
+
+    UpdateOutreachBody:
+      type: object
+      properties:
+        messageContent:
+          type: string
+        status:
+          type: string
+          enum: [pending, sent, replied, positive, negative]
+        sentAt:
+          type: string
+          format: date-time
+          nullable: true
+        repliedAt:
+          type: string
+          format: date-time
+          nullable: true
+
+    GenerateMessageBody:
+      type: object
+      properties:
+        leadName:
+          type: string
+        leadTitle:
+          type: string
+        company:
+          type: string
+        type:
+          type: string
+          enum: [linkedin, email]
+        context:
+          type: string
+          nullable: true
+      required: [leadName, leadTitle, company, type]
+
+    GeneratedMessage:
+      type: object
+      properties:
+        message:
+          type: string
+        subject:
+          type: string
+          nullable: true
+      required: [message]
+
+    OutreachStats:
+      type: object
+      properties:
+        totalSent:
+          type: integer
+        replied:
+          type: integer
+        replyRate:
+          type: number
+        positiveReplies:
+          type: integer
+        positiveRate:
+          type: number
+        linkedinSent:
+          type: integer
+        emailSent:
+          type: integer
+      required: [totalSent, replied, replyRate, positiveReplies, positiveRate, linkedinSent, emailSent]
+
+    # ── CAMPAIGNS ────────────────────────────────────────────────────────────
+    Campaign:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+          enum: [cold_email, newsletter, ads]
+        status:
+          type: string
+          enum: [active, paused, completed, draft]
+        startDate:
+          type: string
+          format: date-time
+          nullable: true
+        endDate:
+          type: string
+          format: date-time
+          nullable: true
+        totalSent:
+          type: integer
+          default: 0
+        replies:
+          type: integer
+          default: 0
+        conversions:
+          type: integer
+          default: 0
+        budget:
+          type: number
+          nullable: true
+        spend:
+          type: number
+          default: 0
+        replyRate:
+          type: number
+          default: 0
+        conversionRate:
+          type: number
+          default: 0
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, type, status, totalSent, replies, conversions, spend, replyRate, conversionRate, createdAt]
+
+    CreateCampaignBody:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          enum: [cold_email, newsletter, ads]
+        status:
+          type: string
+          enum: [active, paused, completed, draft]
+          default: draft
+        startDate:
+          type: string
+          format: date-time
+          nullable: true
+        endDate:
+          type: string
+          format: date-time
+          nullable: true
+        budget:
+          type: number
+          nullable: true
+      required: [name, type]
+
+    UpdateCampaignBody:
+      type: object
+      properties:
+        name:
+          type: string
+        status:
+          type: string
+          enum: [active, paused, completed, draft]
+        totalSent:
+          type: integer
+        replies:
+          type: integer
+        conversions:
+          type: integer
+        budget:
+          type: number
+          nullable: true
+        spend:
+          type: number
+        startDate:
+          type: string
+          format: date-time
+          nullable: true
+        endDate:
+          type: string
+          format: date-time
+          nullable: true
+
+    CampaignPerformance:
+      type: object
+      properties:
+        totalSent:
+          type: integer
+        totalReplies:
+          type: integer
+        totalConversions:
+          type: integer
+        avgReplyRate:
+          type: number
+        avgConversionRate:
+          type: number
+        totalSpend:
+          type: number
+        byType:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              count:
+                type: integer
+              totalSent:
+                type: integer
+              avgReplyRate:
+                type: number
+            required: [type, count, totalSent, avgReplyRate]
+      required: [totalSent, totalReplies, totalConversions, avgReplyRate, avgConversionRate, totalSpend, byType]
+
+    # ── AFFILIATES ───────────────────────────────────────────────────────────
+    Affiliate:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        revenueShare:
+          type: number
+          description: Percentage (0-100)
+        totalEarned:
+          type: number
+          default: 0
+        status:
+          type: string
+          enum: [active, inactive, pending]
+        referralCode:
+          type: string
+        referrals:
+          type: integer
+          default: 0
+        lifetimePayout:
+          type: boolean
+          default: false
+        joinedAt:
+          type: string
+          format: date-time
+      required: [id, name, email, revenueShare, totalEarned, status, referralCode, referrals, lifetimePayout, joinedAt]
+
+    CreateAffiliateBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        revenueShare:
+          type: number
+          default: 20
+        status:
+          type: string
+          enum: [active, inactive, pending]
+          default: pending
+        lifetimePayout:
+          type: boolean
+          default: false
+      required: [name, email]
+
+    UpdateAffiliateBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        revenueShare:
+          type: number
+        totalEarned:
+          type: number
+        status:
+          type: string
+          enum: [active, inactive, pending]
+        referrals:
+          type: integer
+        lifetimePayout:
+          type: boolean
+
+    AffiliateSummary:
+      type: object
+      properties:
+        totalAffiliates:
+          type: integer
+        activeAffiliates:
+          type: integer
+        totalRevenue:
+          type: number
+        totalPaidOut:
+          type: number
+        avgRevenueShare:
+          type: number
+        topAffiliates:
+          type: array
+          items:
+            $ref: "#/components/schemas/Affiliate"
+      required: [totalAffiliates, activeAffiliates, totalRevenue, totalPaidOut, avgRevenueShare, topAffiliates]
+
+    # ── ACTIVITIES ───────────────────────────────────────────────────────────
+    Activity:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [lead_created, lead_updated, outreach_sent, reply_received, campaign_launched, affiliate_joined, post_published]
+        entityType:
+          type: string
+        entityId:
+          type: integer
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, type, entityType, entityId, description, createdAt]
