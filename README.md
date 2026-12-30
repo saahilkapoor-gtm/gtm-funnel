@@ -4,7 +4,11 @@ A go-to-market command center that tracks a funnel from content to pipeline: lea
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
-> A prototype. The database starts empty. "Generate message" fills outreach from built-in templates (no AI model is called), nothing is sent anywhere, and the trend badges on the dashboard are placeholders.
+**Walkthrough with the demo data:**
+
+![Walkthrough](docs/screenshots/walkthrough.gif)
+
+> A prototype. `pnpm db:seed` fills an empty database with fictional demo data. "Generate message" fills outreach from built-in templates (no AI model is called), nothing is sent anywhere.
 
 ## Features
 
@@ -26,6 +30,7 @@ pnpm install
 docker compose up -d        # or point DATABASE_URL at your own Postgres
 cp .env.example .env
 pnpm db:push                # creates the tables
+pnpm db:seed                # optional: fictional demo data
 pnpm dev
 ```
 

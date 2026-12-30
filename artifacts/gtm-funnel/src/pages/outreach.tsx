@@ -35,10 +35,10 @@ const CHANNEL_ICON: Record<OutreachType, string> = {
 
 function Avatar({ name }: { name: string }) {
   const initials = name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-  const colors = ["from-indigo-500 to-violet-500","from-emerald-500 to-teal-500","from-amber-500 to-orange-500","from-rose-500 to-pink-500","from-blue-500 to-cyan-500"];
+  const colors = ["from-stone-800 to-stone-800","from-emerald-900 to-emerald-900","from-orange-800 to-orange-800","from-sky-900 to-sky-900","from-amber-800 to-amber-800"];
   const idx = name.charCodeAt(0) % colors.length;
   return (
-    <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${colors[idx]} flex items-center justify-center text-white text-xs font-bold shrink-0`}>
+    <div className={`w-8 h-8 rounded-sm bg-gradient-to-br ${colors[idx]} flex items-center justify-center text-white text-xs font-bold shrink-0`}>
       {initials}
     </div>
   );
@@ -80,10 +80,10 @@ export default function Outreach() {
   };
 
   const statCards = stats ? [
-    { label: "Sent", value: stats.totalSent, icon: Send, color: "text-blue-400" },
-    { label: "Replied", value: stats.replied, icon: MessageSquare, color: "text-amber-400" },
-    { label: "Reply Rate", value: `${stats.replyRate}%`, icon: ThumbsUp, color: "text-emerald-400" },
-    { label: "Positive", value: stats.positiveReplies, icon: ThumbsUp, color: "text-violet-400" },
+    { label: "Sent", value: stats.totalSent, icon: Send, color: "text-sky-900" },
+    { label: "Replied", value: stats.replied, icon: MessageSquare, color: "text-amber-800" },
+    { label: "Reply Rate", value: `${stats.replyRate}%`, icon: ThumbsUp, color: "text-emerald-800" },
+    { label: "Positive", value: stats.positiveReplies, icon: ThumbsUp, color: "text-orange-800" },
   ] : [];
 
   return (
@@ -92,16 +92,16 @@ export default function Outreach() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Personalized Outreach</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">AI-written messages · 30%+ reply rate target</p>
+            <h1 className="text-2xl font-bold tracking-tight">Outreach</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">Messages and replies. Target reply rate 30%.</p>
           </div>
           <Dialog open={dialogOpen} onOpenChange={o => { setDialogOpen(o); if (!o) setForm(DEFAULT); }}>
             <DialogTrigger asChild>
-              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20">
+              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white ">
                 <Plus className="w-4 h-4" />New Message
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-lg bg-card border-border shadow-2xl">
+            <DialogContent className="sm:max-w-lg bg-card border-border shadow-lg">
               <DialogHeader><DialogTitle>New Outreach Message</DialogTitle></DialogHeader>
               <div className="grid gap-3 py-2">
                 <div className="grid gap-1">
@@ -180,9 +180,9 @@ export default function Outreach() {
         {statCards.length > 0 && (
           <div className="grid grid-cols-4 gap-3">
             {statCards.map(({ label, value, icon: Icon, color }) => (
-              <Card key={label} className="bg-card border-border card-glow">
+              <Card key={label} className="bg-card border-border ">
                 <CardContent className="p-4 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl icon-gradient flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0">
                     <Icon className={`w-4 h-4 ${color}`} />
                   </div>
                   <div>
@@ -224,7 +224,7 @@ export default function Outreach() {
                 </Card>
               )
             : (outreach ?? []).map(o => (
-                <Card key={o.id} className="bg-card border-border card-glow">
+                <Card key={o.id} className="bg-card border-border ">
                   <CardContent className="p-4">
                     <div className="flex items-start gap-3">
                       <Avatar name={o.leadName} />

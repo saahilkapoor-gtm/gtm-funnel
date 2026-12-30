@@ -9,7 +9,6 @@ import Content from "@/pages/content";
 import Outreach from "@/pages/outreach";
 import Campaigns from "@/pages/campaigns";
 import Affiliates from "@/pages/affiliates";
-import Settings from "@/pages/settings";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,7 +28,6 @@ function Router() {
       <Route path="/outreach" component={Outreach} />
       <Route path="/campaigns" component={Campaigns} />
       <Route path="/affiliates" component={Affiliates} />
-      <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
   );
