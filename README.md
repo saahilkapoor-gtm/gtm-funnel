@@ -1,5 +1,7 @@
 # GTM Funnel
 
+**[Try the live demo](https://saahilkapoorr.github.io/demos/gtm-funnel/)** (no login, made-up data, saved only in your browser)
+
 A go-to-market command center that tracks a funnel from content to pipeline: leads with ICP scores, outreach, campaigns, content and affiliates in one dashboard.
 
 ![Dashboard](docs/screenshots/dashboard.png)
