@@ -28,16 +28,16 @@ const STATUS_BADGE: Record<AffiliateStatus, string> = {
 
 function Avatar({ name }: { name: string }) {
   const initials = name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-  const colors = ["from-indigo-500 to-violet-500","from-emerald-500 to-teal-500","from-amber-500 to-orange-500","from-rose-500 to-pink-500","from-blue-500 to-cyan-500"];
+  const colors = ["from-stone-800 to-stone-800","from-emerald-900 to-emerald-900","from-orange-800 to-orange-800","from-sky-900 to-sky-900","from-amber-800 to-amber-800"];
   const idx = name.charCodeAt(0) % colors.length;
   return (
-    <div className={`w-9 h-9 rounded-full bg-gradient-to-br ${colors[idx]} flex items-center justify-center text-white text-sm font-bold shrink-0`}>
+    <div className={`w-9 h-9 rounded-sm bg-gradient-to-br ${colors[idx]} flex items-center justify-center text-white text-sm font-bold shrink-0`}>
       {initials}
     </div>
   );
 }
 
-const MEDAL = ["🥇","🥈","🥉"];
+const MEDAL = ["1","2","3"];
 
 type FormData = { name: string; email: string; revenueShare: number; lifetimePayout: boolean };
 const DEFAULT: FormData = { name: "", email: "", revenueShare: 20, lifetimePayout: false };
@@ -66,16 +66,16 @@ export default function Affiliates() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Affiliate Program</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">20% rev share · lifetime payout · zero overhead</p>
+            <h1 className="text-2xl font-bold tracking-tight">Partners</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">Referral partners and revenue share</p>
           </div>
           <Dialog open={dialogOpen} onOpenChange={o => { setDialogOpen(o); if (!o) setForm(DEFAULT); }}>
             <DialogTrigger asChild>
-              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20">
+              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white ">
                 <Plus className="w-4 h-4" />Add Partner
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-md bg-card border-border shadow-2xl">
+            <DialogContent className="sm:max-w-md bg-card border-border shadow-lg">
               <DialogHeader><DialogTitle>Add Affiliate Partner</DialogTitle></DialogHeader>
               <div className="grid gap-3 py-2">
                 <div className="grid grid-cols-2 gap-3">
@@ -111,14 +111,14 @@ export default function Affiliates() {
         {summary && (
           <div className="grid grid-cols-4 gap-3">
             {[
-              { label: "Total Partners", value: summary.totalAffiliates, icon: Users, color: "text-blue-400" },
-              { label: "Active Partners", value: summary.activeAffiliates, icon: TrendingUp, color: "text-emerald-400" },
-              { label: "Total Revenue", value: `$${summary.totalRevenue.toLocaleString()}`, icon: DollarSign, color: "text-emerald-400" },
-              { label: "Avg Rev Share", value: `${summary.avgRevenueShare}%`, icon: Share2, color: "text-violet-400" },
+              { label: "Total Partners", value: summary.totalAffiliates, icon: Users, color: "text-sky-900" },
+              { label: "Active Partners", value: summary.activeAffiliates, icon: TrendingUp, color: "text-emerald-800" },
+              { label: "Total Revenue", value: `$${summary.totalRevenue.toLocaleString()}`, icon: DollarSign, color: "text-emerald-800" },
+              { label: "Avg Rev Share", value: `${summary.avgRevenueShare}%`, icon: Share2, color: "text-orange-800" },
             ].map(({ label, value, icon: Icon, color }) => (
-              <Card key={label} className="bg-card border-border card-glow">
+              <Card key={label} className="bg-card border-border ">
                 <CardContent className="p-4 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl icon-gradient flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0">
                     <Icon className={`w-4 h-4 ${color}`} />
                   </div>
                   <div>
@@ -134,10 +134,10 @@ export default function Affiliates() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Leaderboard */}
           {summary && summary.topAffiliates.length > 0 && (
-            <Card className="bg-card border-border card-glow">
+            <Card className="bg-card border-border ">
               <CardHeader className="pb-2 pt-4 px-5">
                 <div className="flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-amber-400" />
+                  <Trophy className="w-4 h-4 text-amber-800" />
                   <CardTitle className="text-sm font-semibold text-foreground">Top Partners</CardTitle>
                 </div>
               </CardHeader>
@@ -151,11 +151,11 @@ export default function Affiliates() {
                       <div className="h-1.5 bg-secondary rounded-full mt-1 overflow-hidden">
                         <div
                           className="h-full rounded-full"
-                          style={{ width: `${(a.totalEarned / maxRevenue) * 100}%`, background: "linear-gradient(90deg,#6366f1,#8b5cf6)" }}
+                          style={{ width: `${(a.totalEarned / maxRevenue) * 100}%`, background: "#1a1a17" }}
                         />
                       </div>
                     </div>
-                    <span className="text-sm font-bold text-emerald-400 shrink-0">${a.totalEarned.toLocaleString()}</span>
+                    <span className="text-sm font-bold text-emerald-800 shrink-0">${a.totalEarned.toLocaleString()}</span>
                   </div>
                 ))}
               </CardContent>
@@ -163,7 +163,7 @@ export default function Affiliates() {
           )}
 
           {/* Full table */}
-          <Card className="lg:col-span-2 bg-card border-border card-glow overflow-hidden">
+          <Card className="lg:col-span-2 bg-card border-border  overflow-hidden">
             <CardContent className="p-0">
               <table className="w-full text-sm">
                 <thead>
@@ -195,7 +195,7 @@ export default function Affiliates() {
                           </td>
                           <td className="px-4 py-3 text-sm font-semibold text-foreground">{a.revenueShare}%</td>
                           <td className="px-4 py-3 text-sm text-foreground">{a.referrals}</td>
-                          <td className="px-4 py-3 text-sm font-bold text-emerald-400">${a.totalEarned.toLocaleString()}</td>
+                          <td className="px-4 py-3 text-sm font-bold text-emerald-800">${a.totalEarned.toLocaleString()}</td>
                           <td className="px-4 py-3">
                             <Badge className={`text-[11px] border px-2 py-0.5 ${a.lifetimePayout ? "badge-violet" : "badge-slate"}`}>
                               {a.lifetimePayout ? "Lifetime" : "Standard"}

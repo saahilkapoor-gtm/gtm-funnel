@@ -30,7 +30,7 @@ const TYPE_ICON: Record<CampaignType, React.ElementType> = {
   cold_email: Mail, newsletter: Megaphone, ads: BarChart3,
 };
 const TYPE_COLOR: Record<CampaignType, string> = {
-  cold_email: "text-blue-400", newsletter: "text-violet-400", ads: "text-amber-400",
+  cold_email: "text-sky-900", newsletter: "text-orange-800", ads: "text-amber-800",
 };
 
 type FormData = { name: string; type: CampaignType; status: CampaignStatus; budget: string };
@@ -57,15 +57,15 @@ export default function Campaigns() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Campaigns</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">Cold email · Newsletter · Ads — unified view</p>
+            <p className="text-sm text-muted-foreground mt-0.5">Cold email, newsletter and ads</p>
           </div>
           <Dialog open={dialogOpen} onOpenChange={o => { setDialogOpen(o); if (!o) setForm(DEFAULT); }}>
             <DialogTrigger asChild>
-              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20">
+              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white ">
                 <Plus className="w-4 h-4" />New Campaign
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-md bg-card border-border shadow-2xl">
+            <DialogContent className="sm:max-w-md bg-card border-border shadow-lg">
               <DialogHeader><DialogTitle>New Campaign</DialogTitle></DialogHeader>
               <div className="grid gap-3 py-2">
                 <div className="grid gap-1">
@@ -117,14 +117,14 @@ export default function Campaigns() {
         {perf && (
           <div className="grid grid-cols-4 gap-3">
             {[
-              { label: "Total Sent", value: perf.totalSent.toLocaleString(), icon: Mail, color: "text-blue-400", trend: true },
-              { label: "Total Replies", value: perf.totalReplies.toLocaleString(), icon: TrendingUp, color: "text-emerald-400", trend: true },
-              { label: "Avg Reply Rate", value: `${perf.avgReplyRate}%`, icon: BarChart3, color: "text-violet-400", trend: true },
-              { label: "Conversions", value: perf.totalConversions, icon: ArrowUpRight, color: "text-amber-400", trend: true },
+              { label: "Total Sent", value: perf.totalSent.toLocaleString(), icon: Mail, color: "text-sky-900", trend: true },
+              { label: "Total Replies", value: perf.totalReplies.toLocaleString(), icon: TrendingUp, color: "text-emerald-800", trend: true },
+              { label: "Avg Reply Rate", value: `${perf.avgReplyRate}%`, icon: BarChart3, color: "text-orange-800", trend: true },
+              { label: "Conversions", value: perf.totalConversions, icon: ArrowUpRight, color: "text-amber-800", trend: true },
             ].map(({ label, value, icon: Icon, color }) => (
-              <Card key={label} className="bg-card border-border card-glow">
+              <Card key={label} className="bg-card border-border ">
                 <CardContent className="p-4 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl icon-gradient flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0">
                     <Icon className={`w-4 h-4 ${color}`} />
                   </div>
                   <div>
@@ -151,7 +151,7 @@ export default function Campaigns() {
         </div>
 
         {/* Table */}
-        <Card className="bg-card border-border card-glow overflow-hidden">
+        <Card className="bg-card border-border  overflow-hidden">
           <CardContent className="p-0">
             <table className="w-full text-sm">
               <thead>
@@ -192,7 +192,7 @@ export default function Campaigns() {
                           <td className="px-4 py-3.5">
                             <div className="flex items-center gap-2">
                               <div className="w-14 h-1.5 bg-secondary rounded-full overflow-hidden">
-                                <div className="h-full rounded-full" style={{ width: `${replyPct}%`, background: "linear-gradient(90deg,#6366f1,#8b5cf6)" }} />
+                                <div className="h-full rounded-full" style={{ width: `${replyPct}%`, background: "#1a1a17" }} />
                               </div>
                               <span className="text-xs font-semibold text-foreground">{c.replyRate}%</span>
                             </div>
@@ -206,7 +206,7 @@ export default function Campaigns() {
                                 <SelectContent>{(["draft","active","paused","completed"] as CampaignStatus[]).map(s => <SelectItem key={s} value={s} className="text-xs capitalize">{s}</SelectItem>)}</SelectContent>
                               </Select>
                               <button onClick={() => deleteCampaign.mutate({ id: c.id })} className="w-7 h-7 rounded-lg hover:bg-rose-500/10 flex items-center justify-center transition-colors">
-                                <Trash2 className="w-3 h-3 text-muted-foreground hover:text-rose-400" />
+                                <Trash2 className="w-3 h-3 text-muted-foreground hover:text-red-800" />
                               </button>
                             </div>
                           </td>

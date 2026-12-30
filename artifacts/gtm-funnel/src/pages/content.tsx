@@ -70,16 +70,16 @@ export default function Content() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Content Machine</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">LinkedIn posts · 6–7× per week · all funnel stages</p>
+            <h1 className="text-2xl font-bold tracking-tight">Content</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">LinkedIn posts by funnel stage</p>
           </div>
           <Dialog open={dialogOpen} onOpenChange={o => { setDialogOpen(o); if (!o) { setEditId(null); setForm(DEFAULT); } }}>
             <DialogTrigger asChild>
-              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20">
+              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white ">
                 <Plus className="w-4 h-4" />New Post
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-lg bg-card border-border shadow-2xl">
+            <DialogContent className="sm:max-w-lg bg-card border-border shadow-lg">
               <DialogHeader><DialogTitle>{editId ? "Edit Post" : "New LinkedIn Post"}</DialogTitle></DialogHeader>
               <div className="grid gap-3 py-2">
                 <div className="grid gap-1">
@@ -129,14 +129,14 @@ export default function Content() {
         {/* Stats */}
         <div className="grid grid-cols-4 gap-3">
           {[
-            { label: "Total Views", value: totalViews.toLocaleString(), icon: Eye, color: "text-blue-400" },
-            { label: "Total Likes", value: totalLikes.toLocaleString(), icon: ThumbsUp, color: "text-rose-400" },
-            { label: "Published", value: published.length, icon: Share2, color: "text-emerald-400" },
-            { label: "Avg Engagement", value: `${avgEng}%`, icon: TrendingUp, color: "text-violet-400" },
+            { label: "Total Views", value: totalViews.toLocaleString(), icon: Eye, color: "text-sky-900" },
+            { label: "Total Likes", value: totalLikes.toLocaleString(), icon: ThumbsUp, color: "text-red-800" },
+            { label: "Published", value: published.length, icon: Share2, color: "text-emerald-800" },
+            { label: "Avg Engagement", value: `${avgEng}%`, icon: TrendingUp, color: "text-orange-800" },
           ].map(({ label, value, icon: Icon, color }) => (
-            <Card key={label} className="bg-card border-border card-glow">
+            <Card key={label} className="bg-card border-border ">
               <CardContent className="p-4 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl icon-gradient flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0">
                   <Icon className={`w-4 h-4 ${color}`} />
                 </div>
                 <div>
@@ -177,7 +177,7 @@ export default function Content() {
                 </Card>
               )
             : (posts ?? []).map(p => (
-                <Card key={p.id} className="bg-card border-border card-glow group">
+                <Card key={p.id} className="bg-card border-border  group">
                   <CardContent className="p-4">
                     <div className="flex items-start gap-4">
                       <div className="flex-1 min-w-0">
@@ -186,7 +186,7 @@ export default function Content() {
                           <Badge className={`text-[11px] border capitalize px-2 py-0.5 ${STAGE_BADGE[p.funnelStage as FunnelStage]}`}>{p.funnelStage}</Badge>
                           {p.scheduledAt && (
                             <span className="text-[11px] text-muted-foreground">
-                              📅 {new Date(p.scheduledAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+                              {new Date(p.scheduledAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                             </span>
                           )}
                         </div>
@@ -194,10 +194,10 @@ export default function Content() {
                         {p.status === "published" && (
                           <div className="flex flex-wrap gap-4 mt-3 pt-3 border-t border-border/40">
                             {[
-                              { icon: Eye, val: p.views.toLocaleString(), color: "text-blue-400" },
-                              { icon: ThumbsUp, val: p.likes.toLocaleString(), color: "text-rose-400" },
-                              { icon: MessageSquare, val: p.comments.toLocaleString(), color: "text-amber-400" },
-                              { icon: Share2, val: p.shares.toLocaleString(), color: "text-emerald-400" },
+                              { icon: Eye, val: p.views.toLocaleString(), color: "text-sky-900" },
+                              { icon: ThumbsUp, val: p.likes.toLocaleString(), color: "text-red-800" },
+                              { icon: MessageSquare, val: p.comments.toLocaleString(), color: "text-amber-800" },
+                              { icon: Share2, val: p.shares.toLocaleString(), color: "text-emerald-800" },
                             ].map(({ icon: Icon, val, color }) => (
                               <span key={val} className="flex items-center gap-1 text-xs text-muted-foreground">
                                 <Icon className={`w-3 h-3 ${color}`} />{val}
@@ -212,7 +212,7 @@ export default function Content() {
                           <Edit2 className="w-3 h-3 text-muted-foreground" />
                         </button>
                         <button onClick={() => deletePost.mutate({ id: p.id })} className="w-7 h-7 rounded-lg hover:bg-rose-500/10 flex items-center justify-center transition-colors">
-                          <Trash2 className="w-3 h-3 text-muted-foreground hover:text-rose-400" />
+                          <Trash2 className="w-3 h-3 text-muted-foreground hover:text-red-800" />
                         </button>
                       </div>
                     </div>

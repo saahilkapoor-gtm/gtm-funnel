@@ -28,17 +28,17 @@ const STAGE_BADGE: Record<LeadStage, string> = {
 };
 
 const ICP_COLOR = (s: number) =>
-  s >= 80 ? "text-emerald-400" : s >= 60 ? "text-amber-400" : "text-rose-400";
+  s >= 80 ? "text-emerald-800" : s >= 60 ? "text-amber-800" : "text-red-800";
 
 const ICP_BG = (s: number) =>
-  s >= 80 ? "bg-emerald-400/10" : s >= 60 ? "bg-amber-400/10" : "bg-rose-400/10";
+  s >= 80 ? "bg-emerald-900/10" : s >= 60 ? "bg-amber-800/10" : "bg-red-800/10";
 
 function Avatar({ name }: { name: string }) {
   const initials = name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-  const colors = ["from-indigo-500 to-violet-500","from-emerald-500 to-teal-500","from-amber-500 to-orange-500","from-rose-500 to-pink-500","from-blue-500 to-cyan-500"];
+  const colors = ["from-stone-800 to-stone-800","from-emerald-900 to-emerald-900","from-orange-800 to-orange-800","from-sky-900 to-sky-900","from-amber-800 to-amber-800"];
   const idx = name.charCodeAt(0) % colors.length;
   return (
-    <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${colors[idx]} flex items-center justify-center text-white text-xs font-bold shrink-0`}>
+    <div className={`w-8 h-8 rounded-sm bg-gradient-to-br ${colors[idx]} flex items-center justify-center text-white text-xs font-bold shrink-0`}>
       {initials}
     </div>
   );
@@ -91,18 +91,18 @@ export default function Leads() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">Lead Pipeline</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">Leads</h1>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Signal-based outbound · {filtered.length} prospects tracked
+              {filtered.length} prospects tracked
             </p>
           </div>
           <Dialog open={dialogOpen} onOpenChange={o => { setDialogOpen(o); if (!o) { setEditId(null); setForm(DEFAULT); } }}>
             <DialogTrigger asChild>
-              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20">
+              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90 text-white ">
                 <Plus className="w-4 h-4" />Add Lead
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-md bg-card border-border shadow-2xl">
+            <DialogContent className="sm:max-w-md bg-card border-border shadow-lg">
               <DialogHeader>
                 <DialogTitle className="text-foreground">{editId ? "Edit Lead" : "Add New Lead"}</DialogTitle>
               </DialogHeader>
@@ -182,7 +182,7 @@ export default function Leads() {
         </div>
 
         {/* Table */}
-        <Card className="bg-card border-border card-glow overflow-hidden">
+        <Card className="bg-card border-border  overflow-hidden">
           <CardContent className="p-0">
             <table className="w-full text-sm">
               <thead>
@@ -253,7 +253,7 @@ export default function Leads() {
                               onClick={() => deleteLead.mutate({ id: l.id })}
                               className="w-7 h-7 rounded-lg hover:bg-rose-500/10 flex items-center justify-center transition-colors"
                             >
-                              <Trash2 className="w-3 h-3 text-muted-foreground hover:text-rose-400" />
+                              <Trash2 className="w-3 h-3 text-muted-foreground hover:text-red-800" />
                             </button>
                           </div>
                         </td>
