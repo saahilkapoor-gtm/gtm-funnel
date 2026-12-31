@@ -4,13 +4,9 @@
 
 The live demo is a separate browser version of the idea: set it up for your company, import leads, and track outreach, campaigns and partners. Scores follow a fixed rule, drafts are templates and nothing is sent. The app in this repo is described below.
 
+![Screenshot of the live demo](https://saahilkapoor-gtm.github.io/images/gtm-funnel.png)
+
 A go-to-market command center that tracks a funnel from content to pipeline: leads with ICP scores, outreach, campaigns, content and affiliates in one dashboard.
-
-![Dashboard](docs/screenshots/dashboard.png)
-
-**Walkthrough with the demo data:**
-
-![Walkthrough](docs/screenshots/walkthrough.gif)
 
 > A prototype. `pnpm db:seed` fills an empty database with fictional demo data. "Generate message" fills outreach from built-in templates (no AI model is called), nothing is sent anywhere.
 
