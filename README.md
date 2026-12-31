@@ -2,6 +2,8 @@
 
 **[Try the live demo](https://saahilkapoorr.github.io/demos/gtm-funnel/)** (no login, made-up data, saved only in your browser)
 
+The live demo is a separate browser version of the idea: set it up for your company, import leads, and track outreach, campaigns and partners. Scores follow a fixed rule, drafts are templates and nothing is sent. The app in this repo is described below.
+
 A go-to-market command center that tracks a funnel from content to pipeline: leads with ICP scores, outreach, campaigns, content and affiliates in one dashboard.
 
 ![Dashboard](docs/screenshots/dashboard.png)
