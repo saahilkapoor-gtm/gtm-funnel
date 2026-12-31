@@ -1,6 +1,6 @@
 # GTM Funnel
 
-**[Try the live demo](https://saahilkapoorr.github.io/demos/gtm-funnel/)** (no login, made-up data, saved only in your browser)
+**[Try the live demo](https://saahilkapoor-gtm.github.io/demos/gtm-funnel/)** (no login, made-up data, saved only in your browser)
 
 The live demo is a separate browser version of the idea: set it up for your company, import leads, and track outreach, campaigns and partners. Scores follow a fixed rule, drafts are templates and nothing is sent. The app in this repo is described below.
 
@@ -28,7 +28,7 @@ A go-to-market command center that tracks a funnel from content to pipeline: lea
 You need Node.js 22.9+, [pnpm](https://pnpm.io/installation) and PostgreSQL (the included Docker Compose file starts one). Unix shell (macOS, Linux, or WSL). Tested on Linux.
 
 ```bash
-git clone https://github.com/saahilkapoorr/gtm-funnel.git
+git clone https://github.com/saahilkapoor-gtm/gtm-funnel.git
 cd gtm-funnel
 pnpm install
 docker compose up -d        # or point DATABASE_URL at your own Postgres
